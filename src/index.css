@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    /* Green Guardian Dark Eco Theme */
+    --background: 160 30% 6%;
+    --foreground: 140 20% 95%;
+
+    --card: 160 25% 8%;
+    --card-foreground: 140 20% 95%;
+
+    --popover: 160 25% 8%;
+    --popover-foreground: 140 20% 95%;
+
+    --primary: 152 76% 45%;
+    --primary-foreground: 160 30% 6%;
+
+    --secondary: 160 20% 15%;
+    --secondary-foreground: 140 20% 90%;
+
+    --muted: 160 15% 12%;
+    --muted-foreground: 140 10% 55%;
+
+    --accent: 152 70% 50%;
+    --accent-foreground: 160 30% 6%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 160 20% 18%;
+    --input: 160 20% 18%;
+    --ring: 152 76% 45%;
+
+    --radius: 0.75rem;
+
+    /* Custom eco colors */
+    --eco-green: 152 76% 45%;
+    --eco-green-glow: 152 80% 55%;
+    --eco-leaf: 142 70% 45%;
+    --eco-forest: 158 64% 30%;
+    --eco-earth: 30 40% 35%;
+    --eco-polluted: 35 60% 30%;
+    --eco-warning: 38 92% 50%;
+    --eco-clean: 180 60% 50%;
+    
+    /* Gradients */
+    --gradient-eco: linear-gradient(135deg, hsl(152 76% 45%), hsl(142 70% 45%));
+    --gradient-earth: linear-gradient(180deg, hsl(160 30% 8%), hsl(160 25% 4%));
+    --gradient-glow: radial-gradient(circle, hsl(152 80% 55% / 0.3), transparent 70%);
+    --gradient-polluted: linear-gradient(135deg, hsl(35 60% 30%), hsl(20 50% 25%));
+    --gradient-clean: linear-gradient(135deg, hsl(152 76% 45%), hsl(180 60% 50%));
+
+    /* Shadows */
+    --shadow-eco: 0 0 40px hsl(152 76% 45% / 0.4);
+    --shadow-card: 0 4px 24px hsl(0 0% 0% / 0.3);
+    --shadow-glow-sm: 0 0 20px hsl(152 80% 55% / 0.3);
+    --shadow-glow-lg: 0 0 60px hsl(152 80% 55% / 0.5);
+
+    --sidebar-background: 160 25% 8%;
+    --sidebar-foreground: 140 20% 95%;
+    --sidebar-primary: 152 76% 45%;
+    --sidebar-primary-foreground: 160 30% 6%;
+    --sidebar-accent: 160 20% 15%;
+    --sidebar-accent-foreground: 140 20% 90%;
+    --sidebar-border: 160 20% 18%;
+    --sidebar-ring: 152 76% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer components {
+  .eco-glow {
+    box-shadow: var(--shadow-eco);
+  }
+
+  .eco-glow-text {
+    text-shadow: 0 0 20px hsl(var(--eco-green-glow) / 0.6);
+  }
+
+  .eco-gradient-bg {
+    background: var(--gradient-eco);
+  }
+
+  .eco-gradient-text {
+    background: var(--gradient-eco);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass-card {
+    background: hsl(var(--card) / 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  .pulse-eco {
+    animation: pulse-eco 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-eco {
+    0%, 100% {
+      opacity: 1;
+      box-shadow: 0 0 20px hsl(152 76% 45% / 0.4);
+    }
+    50% {
+      opacity: 0.8;
+      box-shadow: 0 0 40px hsl(152 76% 45% / 0.6);
+    }
+  }
+
+  .float-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .rotate-slow {
+    animation: rotate-slow 20s linear infinite;
+  }
+
+  @keyframes rotate-slow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .scan-line {
+    animation: scan 2s ease-in-out infinite;
+  }
+
+  @keyframes scan {
+    0% {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+  }
+
+  .progress-bar-eco {
+    background: linear-gradient(90deg, 
+      hsl(var(--eco-polluted)), 
+      hsl(var(--eco-warning)) 40%, 
+      hsl(var(--eco-green)) 100%
+    );
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
